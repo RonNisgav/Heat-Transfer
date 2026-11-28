@@ -1,0 +1,25 @@
+QWidget {
+    background-color: #f3f6fb;
+    color: #1e293b;
+    font-size: 10pt;
+}
+
+QLabel#title {
+    font-size: 14pt;
+    font-weight: 600;
+}
+
+QPushButton {
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+}
+
+QPushButton:hover {
+    background-color: #1d4ed8;
+}
+
+QPushButton#playButton:checked {
+    background-color: #dc2626;
+}

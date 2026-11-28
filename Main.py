@@ -12,7 +12,9 @@ class MainWidow(QWidget):
         self.setGeometry(200, 200, 700, 420)
 
         self.about_window = AboutWindow()
-   # Body 1
+        self.graph_window = GraphWidow(self)
+
+        # Body 1
         self.title1 = QLabel('Body 1', self)
         self.title1.setGeometry(20, 20, 300, 30)
         self.title1.setObjectName('title')
@@ -24,24 +26,24 @@ class MainWidow(QWidget):
         self.mass1_input.setRange(0.01, 100000)
         self.mass1_input.setValue(100)
 
-        self.c1_label = QLabel('Heat capacity [J/kg°C]:', self)
+        self.c1_label = QLabel('Heat cap.:', self)
         self.c1_label.setGeometry(20, 100, 120, 30)
         self.c1_input = QDoubleSpinBox(self)
         self.c1_input.setGeometry(150, 100, 170, 30)
         self.c1_input.setRange(0.01, 100000)
         self.c1_input.setValue(0.15)
 
-        self.temp1_label = QLabel('Temperature [°C]:', self)
+        self.temp1_label = QLabel('Temp [°C]:', self)
         self.temp1_label.setGeometry(20, 140, 120, 30)
-        self.temp1_slider = QSlider(Qt.Horizontal, self)
-        self.temp1_slider.setGeometry(20, 175, 300, 30)
-        self.temp1_slider.setRange(0, 500)
-        self.temp1_slider.setValue(200)
         self.temp1_value = QDoubleSpinBox(self)
         self.temp1_value.setGeometry(150, 140, 170, 30)
         self.temp1_value.setReadOnly(True)
         self.temp1_value.setRange(0, 500)
         self.temp1_value.setValue(200)
+        self.temp1_slider = QSlider(Qt.Horizontal, self)
+        self.temp1_slider.setGeometry(20, 175, 300, 30)
+        self.temp1_slider.setRange(0, 500)
+        self.temp1_slider.setValue(200)
 
         # Body 2
         self.title2 = QLabel('Body 2', self)
@@ -74,7 +76,7 @@ class MainWidow(QWidget):
         self.temp2_slider.setRange(0, 500)
         self.temp2_slider.setValue(50)
 
-    # Settings
+        # Settings
         self.sigma_label = QLabel('Sigma:', self)
         self.sigma_label.setGeometry(20, 240, 120, 30)
         self.sigma_input = QDoubleSpinBox(self)
@@ -102,8 +104,6 @@ class MainWidow(QWidget):
         self.about_button.setGeometry(480, 320, 200, 40)
         self.about_button.clicked.connect(self.show_about)
 
-
-
     def show_about(self):
         self.about_window.show()
 
@@ -111,10 +111,10 @@ class MainWidow(QWidget):
         self.graph_window.show()
 
 
-
-
 if __name__ == '__main__':
     app = QApplication()
+    with open('style.qss') as f:
+        app.setStyleSheet(f.read())
     window = MainWidow()
     window.show()
     app.exec()
