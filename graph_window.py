@@ -22,6 +22,14 @@ class GraphWidow(QWidget):
         self.axes.set_xlim(0, 1)
         self.axes.set_ylim(0, 1)
 
+        self.figure.set_facecolor('#0f172a')
+        self.axes.set_facecolor('#1e293b')
+        self.axes.tick_params(colors='#e2e8f0')
+        self.axes.xaxis.label.set_color('#e2e8f0')
+        self.axes.yaxis.label.set_color('#e2e8f0')
+        for spine in self.axes.spines.values():
+            spine.set_color('#334155')
+
         self.body_box = QComboBox(self)
         self.body_box.setGeometry(470, 20, 140, 30)
         self.body_box.addItems(['Body 1', 'Body 2'])
