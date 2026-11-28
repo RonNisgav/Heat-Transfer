@@ -1,6 +1,7 @@
 from PySide6.QtWidgets import QApplication, QWidget, QLabel, QSlider, QDoubleSpinBox, QPushButton
 from PySide6.QtCore import Qt
 from about_window import AboutWindow
+from graph_window import GraphWidow
 
 class MainWidow(QWidget):
 
@@ -73,8 +74,41 @@ class MainWidow(QWidget):
         self.temp2_slider.setRange(0, 500)
         self.temp2_slider.setValue(50)
 
+    # Settings
+        self.sigma_label = QLabel('Sigma:', self)
+        self.sigma_label.setGeometry(20, 240, 120, 30)
+        self.sigma_input = QDoubleSpinBox(self)
+        self.sigma_input.setGeometry(150, 240, 170, 30)
+        self.sigma_input.setDecimals(3)
+        self.sigma_input.setValue(0.1)
+
+        self.dt_label = QLabel('Time step [s]:', self)
+        self.dt_label.setGeometry(380, 240, 120, 30)
+        self.dt_input = QDoubleSpinBox(self)
+        self.dt_input.setGeometry(510, 240, 170, 30)
+        self.dt_input.setValue(1)
+
+        # Buttons
+        self.play_button = QPushButton('Play', self)
+        self.play_button.setGeometry(20, 320, 200, 40)
+        self.play_button.setCheckable(True)
+        self.play_button.setObjectName('playButton')
+
+        self.graph_button = QPushButton('Graph', self)
+        self.graph_button.setGeometry(250, 320, 200, 40)
+        self.graph_button.clicked.connect(self.show_graph)
+
+        self.about_button = QPushButton('ABOUT', self)
+        self.about_button.setGeometry(480, 320, 200, 40)
+        self.about_button.clicked.connect(self.show_about)
 
 
+
+    def show_about(self):
+        self.about_window.show()
+
+    def show_graph(self):
+        self.graph_window.show()
 
 
 
