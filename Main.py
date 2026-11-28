@@ -42,6 +42,37 @@ class MainWidow(QWidget):
         self.temp1_value.setRange(0, 500)
         self.temp1_value.setValue(200)
 
+        # Body 2
+        self.title2 = QLabel('Body 2', self)
+        self.title2.setGeometry(380, 20, 300, 30)
+        self.title2.setObjectName('title')
+
+        self.mass2_label = QLabel('Mass [kg]:', self)
+        self.mass2_label.setGeometry(380, 60, 120, 30)
+        self.mass2_input = QDoubleSpinBox(self)
+        self.mass2_input.setGeometry(510, 60, 170, 30)
+        self.mass2_input.setRange(0.01, 100000)
+        self.mass2_input.setValue(100)
+
+        self.c2_label = QLabel('Heat cap.:', self)
+        self.c2_label.setGeometry(380, 100, 120, 30)
+        self.c2_input = QDoubleSpinBox(self)
+        self.c2_input.setGeometry(510, 100, 170, 30)
+        self.c2_input.setRange(0.01, 100000)
+        self.c2_input.setValue(0.15)
+
+        self.temp2_label = QLabel('Temp [°C]:', self)
+        self.temp2_label.setGeometry(380, 140, 120, 30)
+        self.temp2_value = QDoubleSpinBox(self)
+        self.temp2_value.setGeometry(510, 140, 170, 30)
+        self.temp2_value.setReadOnly(True)
+        self.temp2_value.setRange(0, 500)
+        self.temp2_value.setValue(50)
+        self.temp2_slider = QSlider(Qt.Horizontal, self)
+        self.temp2_slider.setGeometry(380, 175, 300, 30)
+        self.temp2_slider.setRange(0, 500)
+        self.temp2_slider.setValue(50)
+
 
 
 
