@@ -12,12 +12,12 @@ class GraphWidow(QWidget):
         self.main_window = main_window
         self.drawn_bodies = []
         self.setWindowTitle('Graph Window')
-        self.setGeometry(250, 250, 620, 360)
+        self.setGeometry(250, 250, 620, 400)
 
         self.figure = Figure()
         self.canvas = FigureCanvasQTAgg(self.figure)
         self.canvas.setParent(self)
-        self.canvas.setGeometry(10, 10, 440, 340)
+        self.canvas.setGeometry(10, 10, 440, 360)
 
         self.axes = self.figure.add_subplot(111)
         self.setup_axes()
@@ -40,6 +40,7 @@ class GraphWidow(QWidget):
 
         self.clear_button = QPushButton('Clear', self)
         self.clear_button.setGeometry(470, 110, 140, 30)
+        self.clear_button.clicked.connect(self.clear_graph)
 
         self.export_button = QPushButton('Export to CSV', self)
         self.export_button.setGeometry(470, 155, 140, 30)
@@ -71,6 +72,13 @@ class GraphWidow(QWidget):
         self.axes.grid(True)
         self.canvas.draw()
         self.drawn_bodies.append(body_name)
+
+    def clear_graph(self):
+        self.axes.clear()
+        self.setup_axes()
+        self.canvas.draw()
+        self.drawn_bodies = []
+
 
 if __name__ == '__main__':
     app = QApplication()
