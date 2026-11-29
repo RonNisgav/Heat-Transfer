@@ -10,7 +10,7 @@ class MainWidow(QWidget):
         super().__init__()
 
         self.setWindowTitle('Heat Transfer')
-        self.setGeometry(200, 200, 700, 520)
+        self.setGeometry(200, 200, 800, 520)
 
         self.about_window = AboutWindow()
         self.graph_window = GraphWidow(self)
@@ -44,7 +44,7 @@ class MainWidow(QWidget):
         self.mass1_label = QLabel('Mass [kg]:', self)
         self.mass1_label.setGeometry(90, 310, 80, 30)
         self.mass1_input = QDoubleSpinBox(self)
-        self.mass1_input.setGeometry(175, 310, 85, 30)
+        self.mass1_input.setGeometry(175, 310, 125, 30)
         self.mass1_input.setRange(0.01, 100000)
         self.mass1_input.setValue(100)
         self.mass1_input.setValue(100)
@@ -53,7 +53,7 @@ class MainWidow(QWidget):
         self.c1_label = QLabel('Heat cap.:', self)
         self.c1_label.setGeometry(90, 350, 80, 30)
         self.c1_input = QDoubleSpinBox(self)
-        self.c1_input.setGeometry(175, 350, 85, 30)
+        self.c1_input.setGeometry(175, 350, 125, 30)
         self.c1_input.setRange(0.01, 100000)
         self.c1_input.setValue(0.15)
         self.c1_input.setValue(0.15)
@@ -62,44 +62,44 @@ class MainWidow(QWidget):
 
         # Rod between the bodies
         self.rod = QLabel(self)
-        self.rod.setGeometry(260, 150, 200, 40)
+        self.rod.setGeometry(260, 150, 300, 40)
         self.rod.setStyleSheet('background-color: #9ca3af;')
         
         self.sigma_label = QLabel('Conductivity', self)
-        self.sigma_label.setGeometry(290, 75, 140, 30)
+        self.sigma_label.setGeometry(340, 75, 140, 30)
         self.sigma_label.setAlignment(Qt.AlignCenter)
         self.sigma_input = QDoubleSpinBox(self)
-        self.sigma_input.setGeometry(290, 105, 140, 30)
+        self.sigma_input.setGeometry(340, 120, 140, 30)
         self.sigma_input.setRange(0, 1000)
         self.sigma_input.setDecimals(2)
         self.sigma_input.setSuffix(' J/s°C')
         self.sigma_input.setValue(1)
 
         self.dt_label = QLabel('Time step [s]:', self)
-        self.dt_label.setGeometry(290, 310, 140, 30)
+        self.dt_label.setGeometry(340, 310, 140, 30)
         self.dt_label.setAlignment(Qt.AlignCenter)
         self.dt_input = QDoubleSpinBox(self)
-        self.dt_input.setGeometry(290, 345, 140, 30)
+        self.dt_input.setGeometry(340, 345, 140, 30)
         self.dt_input.setValue(1)
 
          # Body 2
         self.title2 = QLabel('Body 2', self)
-        self.title2.setGeometry(460, 5, 170, 30)
+        self.title2.setGeometry(560, 5, 170, 30)
         self.title2.setObjectName('title')
 
         self.body2_view = QLabel(self)
-        self.body2_view.setGeometry(460, 40, 170, 250)
+        self.body2_view.setGeometry(560, 40, 170, 250)
         self.body2_view.setAlignment(Qt.AlignCenter)
 
         self.temp2_slider = QSlider(Qt.Vertical, self)
-        self.temp2_slider.setGeometry(650, 40, 30, 250)
+        self.temp2_slider.setGeometry(750, 40, 30, 250)
         self.temp2_slider.setRange(0, 200)
         self.temp2_slider.valueChanged.connect(self.slider2_moved)
 
         self.mass2_label = QLabel('Mass [kg]:', self)
-        self.mass2_label.setGeometry(460, 310, 80, 30)
+        self.mass2_label.setGeometry(560, 310, 80, 30)
         self.mass2_input = QDoubleSpinBox(self)
-        self.mass2_input.setGeometry(545, 310, 85, 30)
+        self.mass2_input.setGeometry(645, 310, 120, 30)
         self.mass2_input.setRange(0.01, 100000)
         self.mass2_input.setValue(100)
         self.mass2_input.setValue(100)
@@ -107,9 +107,9 @@ class MainWidow(QWidget):
 
 
         self.c2_label = QLabel('Heat cap.:', self)
-        self.c2_label.setGeometry(460, 350, 80, 30)
+        self.c2_label.setGeometry(560, 350, 80, 30)
         self.c2_input = QDoubleSpinBox(self)
-        self.c2_input.setGeometry(545, 350, 85, 30)
+        self.c2_input.setGeometry(645, 350, 85, 30)
         self.c2_input.setRange(0.01, 100000)
         self.c2_input.setValue(0.15)
         self.c2_input.setValue(0.15)
@@ -124,11 +124,11 @@ class MainWidow(QWidget):
         self.play_button.toggled.connect(self.toggle_simulation)
 
         self.graph_button = QPushButton('Graph', self)
-        self.graph_button.setGeometry(275, 440, 170, 40)
+        self.graph_button.setGeometry(325, 440, 170, 40)
         self.graph_button.clicked.connect(self.show_graph)
 
         self.about_button = QPushButton('ABOUT', self)
-        self.about_button.setGeometry(460, 440, 170, 40)
+        self.about_button.setGeometry(560, 440, 170, 40)
         self.about_button.clicked.connect(self.show_about)
 
         self.temp1_slider.setValue(200)
