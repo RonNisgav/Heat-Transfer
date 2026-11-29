@@ -22,6 +22,11 @@ class MainWidow(QWidget):
         self.timer.setInterval(100)
         self.timer.timeout.connect(self.step)
 
+        self.time = 0
+        self.time_history = []
+        self.body1_temp_history = []
+        self.body2_temp_history = []
+
         # Body 1
         self.title1 = QLabel('Body 1', self)
         self.title1.setGeometry(90, 5, 170, 30)
@@ -137,8 +142,8 @@ class MainWidow(QWidget):
         self.body2_view.setStyleSheet(self.get_color(self.body2.temp))
     
     def slider1_moved(self, value):
-            self.body1.temp = value
-            self.update_display()
+        self.body1.temp = value
+        self.update_display()
 
     def slider2_moved(self, value):
         self.body2.temp = value
@@ -149,6 +154,11 @@ class MainWidow(QWidget):
         self.body1.heatcap = self.c1_input.value()
         self.body2.mass = self.mass2_input.value()
         self.body2.heatcap = self.c2_input.value()
+
+    def record_point(self):
+        self.time_history.append(self.time)
+        self.body1_temp_history.append(self.body1.temp)
+        self.body2_temp_history.append(self.body2.temp)
 
 
     def step(self):
@@ -165,6 +175,9 @@ class MainWidow(QWidget):
         self.body1.add_heat(dQ1)
         self.body2.add_heat(dQ2)
 
+        self.time = self.time + dt
+        self.record_point()
+
         self.temp1_slider.blockSignals(True)
         self.temp2_slider.blockSignals(True)
         self.temp1_slider.setValue(round(self.body1.temp))
@@ -176,6 +189,11 @@ class MainWidow(QWidget):
 
     def toggle_simulation(self, checked):
         if checked:
+            self.time = 0
+            self.time_history = []
+            self.body1_temp_history = []
+            self.body2_temp_history = []
+            self.record_point()
             self.play_button.setText('Pause')
             self.timer.start()
         else:
