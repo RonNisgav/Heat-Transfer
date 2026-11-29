@@ -15,6 +15,13 @@ class MainWidow(QWidget):
         self.about_window = AboutWindow()
         self.graph_window = GraphWidow(self)
 
+        self.body1 = Body(100, 0.15, 200)
+        self.body2 = Body(100, 0.15, 50)
+
+        self.timer = QTimer(self)
+        self.timer.setInterval(100)
+        self.timer.timeout.connect(self.step)
+
         # Body 1
         self.title1 = QLabel('Body 1', self)
         self.title1.setGeometry(20, 20, 300, 30)
@@ -26,7 +33,6 @@ class MainWidow(QWidget):
         self.mass1_input.setGeometry(150, 60, 170, 30)
         self.mass1_input.setRange(0.01, 100000)
         self.mass1_input.setValue(100)
-        self.body1 = Body(100, 0.15, 200)
 
         self.c1_label = QLabel('Heat cap.:', self)
         self.c1_label.setGeometry(20, 100, 120, 30)
@@ -40,12 +46,14 @@ class MainWidow(QWidget):
         self.temp1_value = QDoubleSpinBox(self)
         self.temp1_value.setGeometry(150, 140, 170, 30)
         self.temp1_value.setReadOnly(True)
-        self.temp1_value.setRange(0, 500)
-        self.temp1_value.setValue(200)
+        self.temp1_value.setRange(0, 200)
         self.temp1_slider = QSlider(Qt.Horizontal, self)
         self.temp1_slider.setGeometry(20, 175, 300, 30)
-        self.temp1_slider.setRange(0, 500)
-        self.temp1_slider.setValue(200)
+        self.temp1_slider.setRange(0, 200)
+        self.temp1_slider.valueChanged.connect(self.slider1_moved)
+
+        self.color1 = QLabel(self)
+        self.color1.setGeometry(20, 208, 300, 22)
 
         # Body 2
         self.title2 = QLabel('Body 2', self)
@@ -58,8 +66,6 @@ class MainWidow(QWidget):
         self.mass2_input.setGeometry(510, 60, 170, 30)
         self.mass2_input.setRange(0.01, 100000)
         self.mass2_input.setValue(100)
-        self.body2 = Body(100, 0.15, 50)
-
 
         self.c2_label = QLabel('Heat cap.:', self)
         self.c2_label.setGeometry(380, 100, 120, 30)
@@ -73,25 +79,27 @@ class MainWidow(QWidget):
         self.temp2_value = QDoubleSpinBox(self)
         self.temp2_value.setGeometry(510, 140, 170, 30)
         self.temp2_value.setReadOnly(True)
-        self.temp2_value.setRange(0, 500)
-        self.temp2_value.setValue(50)
+        self.temp2_value.setRange(0, 200)
         self.temp2_slider = QSlider(Qt.Horizontal, self)
         self.temp2_slider.setGeometry(380, 175, 300, 30)
-        self.temp2_slider.setRange(0, 500)
-        self.temp2_slider.setValue(50)
+        self.temp2_slider.setRange(0, 200)
+        self.temp2_slider.valueChanged.connect(self.slider2_moved)
+
+        self.color2 = QLabel(self)
+        self.color2.setGeometry(380, 208, 300, 22)
 
         # Settings
         self.sigma_label = QLabel('Sigma:', self)
-        self.sigma_label.setGeometry(20, 240, 120, 30)
+        self.sigma_label.setGeometry(20, 250, 120, 30)
         self.sigma_input = QDoubleSpinBox(self)
-        self.sigma_input.setGeometry(150, 240, 170, 30)
+        self.sigma_input.setGeometry(150, 250, 170, 30)
         self.sigma_input.setDecimals(3)
         self.sigma_input.setValue(0.1)
 
         self.dt_label = QLabel('Time step [s]:', self)
-        self.dt_label.setGeometry(380, 240, 120, 30)
+        self.dt_label.setGeometry(380, 250, 120, 30)
         self.dt_input = QDoubleSpinBox(self)
-        self.dt_input.setGeometry(510, 240, 170, 30)
+        self.dt_input.setGeometry(510, 250, 170, 30)
         self.dt_input.setValue(1)
 
         # Buttons
@@ -99,6 +107,7 @@ class MainWidow(QWidget):
         self.play_button.setGeometry(20, 320, 200, 40)
         self.play_button.setCheckable(True)
         self.play_button.setObjectName('playButton')
+        self.play_button.toggled.connect(self.toggle_simulation)
 
         self.graph_button = QPushButton('Graph', self)
         self.graph_button.setGeometry(250, 320, 200, 40)
@@ -108,6 +117,17 @@ class MainWidow(QWidget):
         self.about_button.setGeometry(480, 320, 200, 40)
         self.about_button.clicked.connect(self.show_about)
 
+        self.temp1_slider.setValue(200)
+        self.temp2_slider.setValue(50)
+
+    def get_color(self, temp):
+        if temp < 0:
+            temp = 0
+        if temp > 200:
+            temp = 200
+        red = int(temp / 200 * 255)
+        blue = 255 - red
+        return f'background-color: rgb({red}, 0, {blue}); border-radius: 6px;'
 
     def show_about(self):
         self.about_window.show()
