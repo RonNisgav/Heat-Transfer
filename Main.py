@@ -134,7 +134,23 @@ class MainWidow(QWidget):
         self.temp2_value.setValue(self.body2.temp)
         self.color1.setStyleSheet(self.get_color(self.body1.temp))
         self.color2.setStyleSheet(self.get_color(self.body2.temp))
+    
+    
+    def slider1_moved(self, value):
+            self.body1.temp = value
+            self.update_display()
 
+        def slider2_moved(self, value):
+            self.body2.temp = value
+            self.update_display()
+
+        def read_inputs(self):
+            self.body1.mass = self.mass1_input.value()
+            self.body1.heatcap = self.c1_input.value()
+            self.body2.mass = self.mass2_input.value()
+            self.body2.heatcap = self.c2_input.value()
+
+   
     def show_about(self):
         self.about_window.show()
 
