@@ -36,6 +36,7 @@ class GraphWidow(QWidget):
 
         self.draw_button = QPushButton('Draw', self)
         self.draw_button.setGeometry(470, 65, 140, 30)
+        self.draw_button.clicked.connect(self.draw_graph)
 
         self.clear_button = QPushButton('Clear', self)
         self.clear_button.setGeometry(470, 110, 140, 30)
@@ -49,6 +50,27 @@ class GraphWidow(QWidget):
         self.axes.set_ylabel('Temperature (°C)')
         self.axes.set_xlim(0, 1)
         self.axes.set_ylim(0, 1)
+
+    def draw_graph(self):
+        body_name = self.body_box.currentText()
+        time_list = self.main_window.time_history
+
+        if len(time_list) == 0:
+            return
+        if body_name in self.drawn_bodies:
+            return
+
+        if body_name == 'Body 1':
+            temp_list = self.main_window.body1_temp_history
+        else:
+            temp_list = self.main_window.body2_temp_history
+
+        self.axes.autoscale(True)
+        self.axes.plot(list(time_list), list(temp_list), label=body_name)
+        self.axes.legend()
+        self.axes.grid(True)
+        self.canvas.draw()
+        self.drawn_bodies.append(body_name)
 
 if __name__ == '__main__':
     app = QApplication()
