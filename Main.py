@@ -130,10 +130,10 @@ class MainWidow(QWidget):
         return f'background-color: rgb({red}, 0, {blue}); border-radius: 6px;'
 
     def update_display(self):
-    self.temp1_value.setValue(self.body1.temp)
-    self.temp2_value.setValue(self.body2.temp)
-    self.color1.setStyleSheet(self.get_color(self.body1.temp))
-    self.color2.setStyleSheet(self.get_color(self.body2.temp))
+        self.temp1_value.setValue(self.body1.temp)
+        self.temp2_value.setValue(self.body2.temp)
+        self.color1.setStyleSheet(self.get_color(self.body1.temp))
+        self.color2.setStyleSheet(self.get_color(self.body2.temp))
 
     def show_about(self):
         self.about_window.show()
