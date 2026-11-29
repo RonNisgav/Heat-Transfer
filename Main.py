@@ -47,6 +47,8 @@ class MainWidow(QWidget):
         self.mass1_input.setGeometry(175, 310, 85, 30)
         self.mass1_input.setRange(0.01, 100000)
         self.mass1_input.setValue(100)
+        self.mass1_input.setValue(100)
+        self.mass1_input.setSuffix(' kg')
 
         self.c1_label = QLabel('Heat cap.:', self)
         self.c1_label.setGeometry(90, 350, 80, 30)
@@ -54,6 +56,9 @@ class MainWidow(QWidget):
         self.c1_input.setGeometry(175, 350, 85, 30)
         self.c1_input.setRange(0.01, 100000)
         self.c1_input.setValue(0.15)
+        self.c1_input.setValue(0.15)
+        self.c1_input.setSuffix(' J/kg°C')
+
 
         # Rod between the bodies
         self.rod = QLabel(self)
@@ -97,13 +102,18 @@ class MainWidow(QWidget):
         self.mass2_input.setGeometry(545, 310, 85, 30)
         self.mass2_input.setRange(0.01, 100000)
         self.mass2_input.setValue(100)
+        self.mass2_input.setValue(100)
+        self.mass2_input.setSuffix(' kg')
+
 
         self.c2_label = QLabel('Heat cap.:', self)
         self.c2_label.setGeometry(460, 350, 80, 30)
         self.c2_input = QDoubleSpinBox(self)
         self.c2_input.setGeometry(545, 350, 85, 30)
         self.c2_input.setRange(0.01, 100000)
-        self.c2_input.setValue(0.15)        
+        self.c2_input.setValue(0.15)
+        self.c2_input.setValue(0.15)
+        self.c2_input.setSuffix(' J/kg°C')
 
 
         # Buttons
@@ -164,6 +174,7 @@ class MainWidow(QWidget):
     def step(self):
         self.read_inputs()
         sigma = self.sigma_input.value()
+        self.dt_input.setRange(0.01, 100)
         dt = self.dt_input.value()
 
         I1 = sigma * (self.body2.temp - self.body1.temp)
