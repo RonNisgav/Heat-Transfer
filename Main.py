@@ -10,7 +10,7 @@ class MainWidow(QWidget):
         super().__init__()
 
         self.setWindowTitle('Heat Transfer')
-        self.setGeometry(200, 200, 700, 420)
+        self.setGeometry(200, 200, 700, 520)
 
         self.about_window = AboutWindow()
         self.graph_window = GraphWidow(self)
@@ -24,101 +24,101 @@ class MainWidow(QWidget):
 
         # Body 1
         self.title1 = QLabel('Body 1', self)
-        self.title1.setGeometry(20, 20, 300, 30)
+        self.title1.setGeometry(90, 5, 170, 30)
         self.title1.setObjectName('title')
 
+        self.temp1_slider = QSlider(Qt.Vertical, self)
+        self.temp1_slider.setGeometry(40, 40, 30, 250)
+        self.temp1_slider.setRange(0, 200)
+        self.temp1_slider.valueChanged.connect(self.slider1_moved)
+
+        self.body1_view = QLabel(self)
+        self.body1_view.setGeometry(90, 40, 170, 250)
+        self.body1_view.setAlignment(Qt.AlignCenter)
+
         self.mass1_label = QLabel('Mass [kg]:', self)
-        self.mass1_label.setGeometry(20, 60, 120, 30)
+        self.mass1_label.setGeometry(90, 310, 80, 30)
         self.mass1_input = QDoubleSpinBox(self)
-        self.mass1_input.setGeometry(150, 60, 170, 30)
+        self.mass1_input.setGeometry(175, 310, 85, 30)
         self.mass1_input.setRange(0.01, 100000)
         self.mass1_input.setValue(100)
 
         self.c1_label = QLabel('Heat cap.:', self)
-        self.c1_label.setGeometry(20, 100, 120, 30)
+        self.c1_label.setGeometry(90, 350, 80, 30)
         self.c1_input = QDoubleSpinBox(self)
-        self.c1_input.setGeometry(150, 100, 170, 30)
+        self.c1_input.setGeometry(175, 350, 85, 30)
         self.c1_input.setRange(0.01, 100000)
         self.c1_input.setValue(0.15)
 
-        self.temp1_label = QLabel('Temp [°C]:', self)
-        self.temp1_label.setGeometry(20, 140, 120, 30)
-        self.temp1_value = QDoubleSpinBox(self)
-        self.temp1_value.setGeometry(150, 140, 170, 30)
-        self.temp1_value.setReadOnly(True)
-        self.temp1_value.setRange(0, 200)
-        self.temp1_slider = QSlider(Qt.Horizontal, self)
-        self.temp1_slider.setGeometry(20, 175, 300, 30)
-        self.temp1_slider.setRange(0, 200)
-        self.temp1_slider.valueChanged.connect(self.slider1_moved)
+        # Rod between the bodies
+        self.rod = QLabel(self)
+        self.rod.setGeometry(260, 150, 200, 40)
+        self.rod.setStyleSheet('background-color: #9ca3af;')
+        
+        self.sigma_label = QLabel('Conductivity', self)
+        self.sigma_label.setGeometry(290, 75, 140, 30)
+        self.sigma_label.setAlignment(Qt.AlignCenter)
+        self.sigma_input = QDoubleSpinBox(self)
+        self.sigma_input.setGeometry(290, 105, 140, 30)
+        self.sigma_input.setRange(0, 1000)
+        self.sigma_input.setDecimals(2)
+        self.sigma_input.setSuffix(' J/s°C')
+        self.sigma_input.setValue(1)
 
-        self.color1 = QLabel(self)
-        self.color1.setGeometry(20, 208, 300, 22)
+        self.dt_label = QLabel('Time step [s]:', self)
+        self.dt_label.setGeometry(290, 310, 140, 30)
+        self.dt_label.setAlignment(Qt.AlignCenter)
+        self.dt_input = QDoubleSpinBox(self)
+        self.dt_input.setGeometry(290, 345, 140, 30)
+        self.dt_input.setValue(1)
 
-        # Body 2
+         # Body 2
         self.title2 = QLabel('Body 2', self)
-        self.title2.setGeometry(380, 20, 300, 30)
+        self.title2.setGeometry(460, 5, 170, 30)
         self.title2.setObjectName('title')
 
+        self.body2_view = QLabel(self)
+        self.body2_view.setGeometry(460, 40, 170, 250)
+        self.body2_view.setAlignment(Qt.AlignCenter)
+
+        self.temp2_slider = QSlider(Qt.Vertical, self)
+        self.temp2_slider.setGeometry(650, 40, 30, 250)
+        self.temp2_slider.setRange(0, 200)
+        self.temp2_slider.valueChanged.connect(self.slider2_moved)
+
         self.mass2_label = QLabel('Mass [kg]:', self)
-        self.mass2_label.setGeometry(380, 60, 120, 30)
+        self.mass2_label.setGeometry(460, 310, 80, 30)
         self.mass2_input = QDoubleSpinBox(self)
-        self.mass2_input.setGeometry(510, 60, 170, 30)
+        self.mass2_input.setGeometry(545, 310, 85, 30)
         self.mass2_input.setRange(0.01, 100000)
         self.mass2_input.setValue(100)
 
         self.c2_label = QLabel('Heat cap.:', self)
-        self.c2_label.setGeometry(380, 100, 120, 30)
+        self.c2_label.setGeometry(460, 350, 80, 30)
         self.c2_input = QDoubleSpinBox(self)
-        self.c2_input.setGeometry(510, 100, 170, 30)
+        self.c2_input.setGeometry(545, 350, 85, 30)
         self.c2_input.setRange(0.01, 100000)
-        self.c2_input.setValue(0.15)
+        self.c2_input.setValue(0.15)        
 
-        self.temp2_label = QLabel('Temp [°C]:', self)
-        self.temp2_label.setGeometry(380, 140, 120, 30)
-        self.temp2_value = QDoubleSpinBox(self)
-        self.temp2_value.setGeometry(510, 140, 170, 30)
-        self.temp2_value.setReadOnly(True)
-        self.temp2_value.setRange(0, 200)
-        self.temp2_slider = QSlider(Qt.Horizontal, self)
-        self.temp2_slider.setGeometry(380, 175, 300, 30)
-        self.temp2_slider.setRange(0, 200)
-        self.temp2_slider.valueChanged.connect(self.slider2_moved)
-
-        self.color2 = QLabel(self)
-        self.color2.setGeometry(380, 208, 300, 22)
-
-        # Settings
-        self.sigma_label = QLabel('Sigma:', self)
-        self.sigma_label.setGeometry(20, 250, 120, 30)
-        self.sigma_input = QDoubleSpinBox(self)
-        self.sigma_input.setGeometry(150, 250, 170, 30)
-        self.sigma_input.setDecimals(3)
-        self.sigma_input.setValue(0.1)
-
-        self.dt_label = QLabel('Time step [s]:', self)
-        self.dt_label.setGeometry(380, 250, 120, 30)
-        self.dt_input = QDoubleSpinBox(self)
-        self.dt_input.setGeometry(510, 250, 170, 30)
-        self.dt_input.setValue(1)
 
         # Buttons
         self.play_button = QPushButton('Play', self)
-        self.play_button.setGeometry(20, 320, 200, 40)
+        self.play_button.setGeometry(90, 440, 170, 40)
         self.play_button.setCheckable(True)
         self.play_button.setObjectName('playButton')
         self.play_button.toggled.connect(self.toggle_simulation)
 
         self.graph_button = QPushButton('Graph', self)
-        self.graph_button.setGeometry(250, 320, 200, 40)
+        self.graph_button.setGeometry(275, 440, 170, 40)
         self.graph_button.clicked.connect(self.show_graph)
 
         self.about_button = QPushButton('ABOUT', self)
-        self.about_button.setGeometry(480, 320, 200, 40)
+        self.about_button.setGeometry(460, 440, 170, 40)
         self.about_button.clicked.connect(self.show_about)
 
         self.temp1_slider.setValue(200)
         self.temp2_slider.setValue(50)
+
 
     def get_color(self, temp):
         if temp < 0:
@@ -126,15 +126,15 @@ class MainWidow(QWidget):
         if temp > 200:
             temp = 200
         red = int(temp / 200 * 255)
-        blue = 255 - red
-        return f'background-color: rgb({red}, 0, {blue}); border-radius: 6px;'
+        return (f'background-color: rgb({red}, 0, 0); color: white; '
+                f'font-size: 20pt; font-weight: 700; border-radius: 6px;')
+
 
     def update_display(self):
-        self.temp1_value.setValue(self.body1.temp)
-        self.temp2_value.setValue(self.body2.temp)
-        self.color1.setStyleSheet(self.get_color(self.body1.temp))
-        self.color2.setStyleSheet(self.get_color(self.body2.temp))
-    
+        self.body1_view.setText(f'{self.body1.temp:.1f}°C')
+        self.body2_view.setText(f'{self.body2.temp:.1f}°C')
+        self.body1_view.setStyleSheet(self.get_color(self.body1.temp))
+        self.body2_view.setStyleSheet(self.get_color(self.body2.temp))
     
     def slider1_moved(self, value):
             self.body1.temp = value
@@ -174,7 +174,6 @@ class MainWidow(QWidget):
 
         self.update_display()
 
-
     def toggle_simulation(self, checked):
         if checked:
             self.play_button.setText('Pause')
@@ -182,6 +181,7 @@ class MainWidow(QWidget):
         else:
             self.play_button.setText('Play')
             self.timer.stop()
+
     def show_about(self):
         self.about_window.show()
 
