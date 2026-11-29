@@ -44,6 +44,7 @@ class GraphWidow(QWidget):
 
         self.export_button = QPushButton('Export to CSV', self)
         self.export_button.setGeometry(470, 155, 140, 30)
+        self.export_button.clicked.connect(self.export_csv)
 
     def setup_axes(self):
         self.axes.set_title('Temperature vs Time')
@@ -79,6 +80,25 @@ class GraphWidow(QWidget):
         self.canvas.draw()
         self.drawn_bodies = []
 
+    def export_csv(self):
+        time_list = self.main_window.time_history
+        temp1_list = self.main_window.body1_temp_history
+        temp2_list = self.main_window.body2_temp_history
+
+        if len(time_list) == 0:
+            QMessageBox.warning(self, 'No data', 'Run the simulation first.')
+            return
+
+        filename = 'simulation_results.csv'
+        try:
+            with open(filename, 'w', newline='', encoding='utf-8-sig') as f:
+                writer = csv.writer(f)
+                writer.writerow(['Time (s)', 'Temperature 1 (°C)', 'Temperature 2 (°C)'])
+                for i in range(len(time_list)):
+                    writer.writerow([time_list[i], temp1_list[i], temp2_list[i]])
+            os.startfile(os.path.abspath(filename))
+        except OSError as error:
+            QMessageBox.warning(self, 'Export failed', str(error))
 
 if __name__ == '__main__':
     app = QApplication()
