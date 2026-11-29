@@ -1,7 +1,8 @@
 from PySide6.QtWidgets import QApplication, QWidget, QLabel, QSlider, QDoubleSpinBox, QPushButton
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QTimer
 from about_window import AboutWindow
 from graph_window import GraphWidow
+from body import Body
 
 class MainWidow(QWidget):
 
@@ -25,6 +26,7 @@ class MainWidow(QWidget):
         self.mass1_input.setGeometry(150, 60, 170, 30)
         self.mass1_input.setRange(0.01, 100000)
         self.mass1_input.setValue(100)
+        self.body1 = Body(100, 0.15, 200)
 
         self.c1_label = QLabel('Heat cap.:', self)
         self.c1_label.setGeometry(20, 100, 120, 30)
@@ -56,6 +58,8 @@ class MainWidow(QWidget):
         self.mass2_input.setGeometry(510, 60, 170, 30)
         self.mass2_input.setRange(0.01, 100000)
         self.mass2_input.setValue(100)
+        self.body2 = Body(100, 0.15, 50)
+
 
         self.c2_label = QLabel('Heat cap.:', self)
         self.c2_label.setGeometry(380, 100, 120, 30)
@@ -103,6 +107,7 @@ class MainWidow(QWidget):
         self.about_button = QPushButton('ABOUT', self)
         self.about_button.setGeometry(480, 320, 200, 40)
         self.about_button.clicked.connect(self.show_about)
+
 
     def show_about(self):
         self.about_window.show()
