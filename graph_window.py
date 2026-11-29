@@ -1,6 +1,8 @@
-from PySide6.QtWidgets import QApplication, QWidget, QComboBox, QPushButton
+from PySide6.QtWidgets import QApplication, QWidget, QComboBox, QPushButton, QMessageBox
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
 from matplotlib.figure import Figure
+import csv
+import os
 
 class GraphWidow(QWidget):
 
@@ -8,6 +10,7 @@ class GraphWidow(QWidget):
         super().__init__()
 
         self.main_window = main_window
+        self.drawn_bodies = []
         self.setWindowTitle('Graph Window')
         self.setGeometry(250, 250, 620, 360)
 
@@ -17,10 +20,7 @@ class GraphWidow(QWidget):
         self.canvas.setGeometry(10, 10, 440, 340)
 
         self.axes = self.figure.add_subplot(111)
-        self.axes.set_xlabel('Time (s)')
-        self.axes.set_ylabel('Temperature (°C)')
-        self.axes.set_xlim(0, 1)
-        self.axes.set_ylim(0, 1)
+        self.setup_axes()
 
         self.figure.set_facecolor('#0f172a')
         self.axes.set_facecolor('#1e293b')
@@ -43,6 +43,12 @@ class GraphWidow(QWidget):
         self.export_button = QPushButton('Export to CSV', self)
         self.export_button.setGeometry(470, 155, 140, 30)
 
+    def setup_axes(self):
+        self.axes.set_title('Temperature vs Time')
+        self.axes.set_xlabel('Time (s)')
+        self.axes.set_ylabel('Temperature (°C)')
+        self.axes.set_xlim(0, 1)
+        self.axes.set_ylim(0, 1)
 
 if __name__ == '__main__':
     app = QApplication()
