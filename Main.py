@@ -109,7 +109,7 @@ class MainWidow(QWidget):
         self.c2_label = QLabel('Heat cap.:', self)
         self.c2_label.setGeometry(560, 350, 80, 30)
         self.c2_input = QDoubleSpinBox(self)
-        self.c2_input.setGeometry(645, 350, 85, 30)
+        self.c2_input.setGeometry(645, 350, 125, 30)
         self.c2_input.setRange(0.01, 100000)
         self.c2_input.setValue(0.15)
         self.c2_input.setValue(0.15)
