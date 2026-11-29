@@ -140,17 +140,48 @@ class MainWidow(QWidget):
             self.body1.temp = value
             self.update_display()
 
-        def slider2_moved(self, value):
-            self.body2.temp = value
-            self.update_display()
+    def slider2_moved(self, value):
+        self.body2.temp = value
+        self.update_display()
 
-        def read_inputs(self):
-            self.body1.mass = self.mass1_input.value()
-            self.body1.heatcap = self.c1_input.value()
-            self.body2.mass = self.mass2_input.value()
-            self.body2.heatcap = self.c2_input.value()
+    def read_inputs(self):
+        self.body1.mass = self.mass1_input.value()
+        self.body1.heatcap = self.c1_input.value()
+        self.body2.mass = self.mass2_input.value()
+        self.body2.heatcap = self.c2_input.value()
 
-   
+
+    def step(self):
+        self.read_inputs()
+        sigma = self.sigma_input.value()
+        dt = self.dt_input.value()
+
+        I1 = sigma * (self.body2.temp - self.body1.temp)
+        I2 = sigma * (self.body1.temp - self.body2.temp)
+
+        dQ1 = I1 * dt
+        dQ2 = I2 * dt
+
+        self.body1.add_heat(dQ1)
+        self.body2.add_heat(dQ2)
+
+        self.temp1_slider.blockSignals(True)
+        self.temp2_slider.blockSignals(True)
+        self.temp1_slider.setValue(round(self.body1.temp))
+        self.temp2_slider.setValue(round(self.body2.temp))
+        self.temp1_slider.blockSignals(False)
+        self.temp2_slider.blockSignals(False)
+
+        self.update_display()
+
+
+    def toggle_simulation(self, checked):
+        if checked:
+            self.play_button.setText('Pause')
+            self.timer.start()
+        else:
+            self.play_button.setText('Play')
+            self.timer.stop()
     def show_about(self):
         self.about_window.show()
 
